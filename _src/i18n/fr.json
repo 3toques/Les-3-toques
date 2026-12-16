@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "Les 3 Toques | La cuisine de chefs français à Batumi, en livraison",
+    "description": "Les 3 Toques, c’est la cuisine de chefs français à Batumi, en Géorgie, avec deux restaurants : French Tacos (tacos lyonnais) et Casa Divina (pâtes à la truffe). Ouverture prochaine. Livraison à Batumi, Makhinjauri, Chakvi et alentours avec Glovo, Wolt et Bolt Food."
+  },
+  "skip": "Aller au contenu",
+  "bar": {
+    "a": "Ouverture prochaine",
+    "b": "Livraison à Batumi, Makhinjauri, Chakvi et alentours"
+  },
+  "nav": {
+    "label": "Rubriques",
+    "restaurants": "Restaurants",
+    "story": "Notre histoire",
+    "chefs": "Chefs",
+    "delivery": "Livraison"
+  },
+  "lang": {
+    "label": "Langue"
+  },
+  "status": "Bientôt ouvert",
+  "hero": {
+    "h1": "La cuisine française de Batumi",
+    "sub": "Deux restaurants, une cuisine. Des tacos lyonnais et des pâtes à la truffe, cuisinés par des chefs français et livrés chez vous."
+  },
+  "areas": {
+    "label": "On livre à",
+    "short": "Livraison",
+    "list": [
+      "Batumi",
+      "Makhinjauri",
+      "Chakvi"
+    ],
+    "more": "et alentours"
+  },
+  "restaurants": {
+    "label": "Nos restaurants"
+  },
+  "toque": [
+    "Toque 1 sur 3",
+    "Toque 2 sur 3",
+    "Toque 3 sur 3"
+  ],
+  "ft": {
+    "stickerA": "1er",
+    "stickerB": "en Géorgie",
+    "line": "Le tacos lyonnais, signé Hippolyte Lecaille et son équipe de Lyonnais.",
+    "tag": "De Lyon à Batumi",
+    "what": "C’est quoi, un French tacos ?",
+    "parts": [
+      "Galette grillée",
+      "viande",
+      "frites",
+      "sauce fromagère"
+    ],
+    "bio": "Hippolyte a vécu des années à Lyon, et ça se sent. Avec une équipe de Lyonnais de naissance, il ouvre le premier restaurant de tacos lyonnais de Géorgie : galette grillée, viande, frites et sauce fromagère, pliés comme à Lyon."
+  },
+  "cd": {
+    "descriptor": "Pâtes & truffe",
+    "line": "Des pâtes pensées autour de la truffe, par le chef Charles Cauchye.",
+    "tag": "De Paris à Batumi",
+    "bio": "Charles a commencé à 15 ans dans un grand nom de la restauration italienne à Paris, où il est resté presque dix ans. Ont suivi des restaurants français dans le sud de la France et au Canada. Casa Divina est sa maison de pâtes, dédiée à la truffe et à sa crème de truffe connue dans tout Paris."
+  },
+  "marquee": [
+    "Tacos lyonnais",
+    "Pâtes à la truffe",
+    "Cuisiné à Batumi",
+    "Produits de Géorgie, de France et d’Italie",
+    "Livré chez vous"
+  ],
+  "story": {
+    "h2": [
+      "On est tombés amoureux de la Géorgie.",
+      "On a apporté la France et l’Italie."
+    ],
+    "p": "Les 3 Toques, ce sont des chefs français tombés amoureux de la Géorgie et de Batumi. Ils ont voulu faire découvrir la cuisine qu’ils ont affinée toute leur vie, avec les magnifiques produits géorgiens et les ingrédients français et italiens que leurs recettes réclament.",
+    "facts": [
+      {
+        "t": "Des chefs français au passe",
+        "p": "Des recettes venues de Lyon et de Paris, cuisinées par ceux qui ont passé des années à les mettre au point."
+      },
+      {
+        "t": "Des produits géorgiens, français et italiens",
+        "p": "Le meilleur de ce que produit la Géorgie, aux côtés d’ingrédients venus de France et d’Italie."
+      },
+      {
+        "t": "Directement chez vous",
+        "p": "De notre cuisine de Batumi jusqu’à votre porte, à Batumi, Makhinjauri, Chakvi et alentours."
+      }
+    ]
+  },
+  "chefs": {
+    "h2": "Deux chefs, deux obsessions."
+  },
+  "third": {
+    "h": "La troisième toque est au four.",
+    "p": "Un troisième restaurant rejoint bientôt la cuisine."
+  },
+  "delivery": {
+    "h2": [
+      "Ouverture prochaine.",
+      "Livré chez vous."
+    ],
+    "p": "Les fours chauffent. Dès le premier jour, retrouvez les deux restaurants sur Glovo, Wolt et Bolt Food.",
+    "partners": "Bientôt sur"
+  },
+  "footer": {
+    "tagline": "La cuisine de chefs français à Batumi, en Géorgie.",
+    "restaurants": "Restaurants",
+    "house": "La maison",
+    "language": "Langue",
+    "contact": "Contact",
+    "place": "Batumi, Géorgie"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "p": "Cette page n’est pas à la carte.",
+    "cta": "Retour à l’accueil"
+  }
+}

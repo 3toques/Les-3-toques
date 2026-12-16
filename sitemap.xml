@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://3toques.ge/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3toques.ge/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://3toques.ge/ka/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3toques.ge/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://3toques.ge/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3toques.ge/"/>
+  </url>
+  <url>
+    <loc>https://3toques.ge/ka/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3toques.ge/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://3toques.ge/ka/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3toques.ge/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://3toques.ge/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3toques.ge/"/>
+  </url>
+  <url>
+    <loc>https://3toques.ge/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3toques.ge/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://3toques.ge/ka/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3toques.ge/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://3toques.ge/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3toques.ge/"/>
+  </url>
+  <url>
+    <loc>https://3toques.ge/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://3toques.ge/"/>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://3toques.ge/ka/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://3toques.ge/ru/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://3toques.ge/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3toques.ge/"/>
+  </url>
+</urlset>

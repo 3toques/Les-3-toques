@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "title": "Les 3 Toques | French chefs’ kitchen in Batumi, delivered",
+    "description": "Les 3 Toques is a French chefs’ kitchen in Batumi, Georgia, with two restaurants: French Tacos (Lyon-style French tacos) and Casa Divina (truffle pasta). Opening soon. Delivery in Batumi, Makhinjauri, Chakvi and nearby with Glovo, Wolt and Bolt Food."
+  },
+  "skip": "Skip to content",
+  "bar": {
+    "a": "Opening soon",
+    "b": "Delivery in Batumi, Makhinjauri, Chakvi and nearby"
+  },
+  "nav": {
+    "label": "Sections",
+    "restaurants": "Restaurants",
+    "story": "Our story",
+    "chefs": "Chefs",
+    "delivery": "Delivery"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "status": "Opening soon",
+  "hero": {
+    "h1": "Batumi’s French kitchen",
+    "sub": "Two restaurants, one kitchen. Lyon-style French tacos and truffle pasta, cooked by French chefs and delivered to your door."
+  },
+  "areas": {
+    "label": "We deliver to",
+    "short": "Delivery",
+    "list": [
+      "Batumi",
+      "Makhinjauri",
+      "Chakvi"
+    ],
+    "more": "and nearby"
+  },
+  "restaurants": {
+    "label": "Our restaurants"
+  },
+  "toque": [
+    "Toque 1 of 3",
+    "Toque 2 of 3",
+    "Toque 3 of 3"
+  ],
+  "ft": {
+    "stickerA": "1st",
+    "stickerB": "in Georgia",
+    "line": "Lyon-style French tacos by Hippolyte Lecaille and his Lyon-born crew.",
+    "tag": "Lyon to Batumi",
+    "what": "What is a French tacos?",
+    "parts": [
+      "Grilled tortilla",
+      "meat",
+      "fries",
+      "melted cheese sauce"
+    ],
+    "bio": "Hippolyte lived in Lyon for years, and it shows. With a team of born-and-raised Lyonnais, he is opening the first Lyon-style French tacos restaurant in Georgia: grilled tortilla, meat, fries and melted cheese sauce, folded the way Lyon does it."
+  },
+  "cd": {
+    "descriptor": "Pasta & truffle",
+    "line": "Pasta built around truffle, by chef Charles Cauchye.",
+    "tag": "Paris to Batumi",
+    "bio": "Charles started at 15 in one of the great names of Italian cooking in Paris, and stayed almost ten years. French restaurants in the south of France and in Canada came next. Casa Divina is his pasta house, devoted to truffle and to the truffle cream known all over Paris."
+  },
+  "marquee": [
+    "Lyon-style French tacos",
+    "Truffle pasta",
+    "Cooked in Batumi",
+    "Produce from Georgia, France & Italy",
+    "Delivered to your door"
+  ],
+  "story": {
+    "h2": [
+      "We fell for Georgia.",
+      "We brought France and Italy with us."
+    ],
+    "p": "Les 3 Toques began with French chefs who fell in love with Georgia, and with Batumi. They wanted to share the cooking they spent their lives refining, made with magnificent Georgian produce and the French and Italian ingredients their recipes call for.",
+    "facts": [
+      {
+        "t": "French chefs at the pass",
+        "p": "Recipes carried from Lyon and Paris, cooked by the people who spent years getting them right."
+      },
+      {
+        "t": "Georgian, French and Italian produce",
+        "p": "The best of what Georgia grows, next to ingredients brought in from France and Italy."
+      },
+      {
+        "t": "Straight to your door",
+        "p": "From our kitchen in Batumi to your door, in Batumi, Makhinjauri, Chakvi and nearby."
+      }
+    ]
+  },
+  "chefs": {
+    "h2": "Two chefs, two obsessions."
+  },
+  "third": {
+    "h": "The third toque is in the oven.",
+    "p": "A third restaurant joins the kitchen soon."
+  },
+  "delivery": {
+    "h2": [
+      "Opening soon.",
+      "Delivered to your door."
+    ],
+    "p": "The ovens are warming up. From day one, you will find both restaurants on Glovo, Wolt and Bolt Food.",
+    "partners": "Soon on"
+  },
+  "footer": {
+    "tagline": "A French chefs’ kitchen in Batumi, Georgia.",
+    "restaurants": "Restaurants",
+    "house": "The house",
+    "language": "Language",
+    "contact": "Contact",
+    "place": "Batumi, Georgia"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "p": "This page is not on the menu.",
+    "cta": "Back to the homepage"
+  }
+}
