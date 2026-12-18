@@ -18,3 +18,22 @@
     }
   });
 })();
+(function () {
+  var menus = document.querySelectorAll('.mobnav, .langdd');
+  menus.forEach(function (menu) {
+    menu.addEventListener('toggle', function () {
+      if (menu.open) menus.forEach(function (other) { if (other !== menu) other.open = false; });
+    });
+  });
+  document.addEventListener('click', function (event) {
+    var menu = document.querySelector('.mobnav[open]');
+    if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    var menu = document.querySelector('.mobnav[open]');
+    if (menu && event.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();

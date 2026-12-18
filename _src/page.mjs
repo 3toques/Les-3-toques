@@ -14,6 +14,7 @@ const ICON = {
   bike: line('<circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path>'),
   hat: line('<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path>'),
   sprout: line('<path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path>'),
+  arrow: line('<path d="M5 12h14m-6-6 6 6-6 6"></path>'),
   down: line('<path d="m6 9 6 6 6-6"></path>'),
 };
 
@@ -43,7 +44,7 @@ const FRAME = '<span class="frame" aria-hidden="true"><i></i></span>';
  * @param {(path: string) => string} o.asset     link to a file of the site
  * @param {number} o.year
  */
-export function renderBody({ t, lang, cfg, langHref, asset, year }) {
+export function renderBody({ t, lang, cfg, langHref, asset, year, view, pageHref }) {
   const e = esc;
   const current = cfg.languages.find((l) => l.code === lang);
   // Language links: a flag alone in the header, flag and name in the menus.
@@ -54,46 +55,44 @@ export function renderBody({ t, lang, cfg, langHref, asset, year }) {
       ? `<a class="ln" ${attrs}>${flag(l.code)}<span>${e(l.name)}</span></a>`
       : `<a ${attrs} aria-label="${e(l.name)}" title="${e(l.name)}">${flag(l.code)}</a>`;
   };
-  const areas = (tag) => t.areas.list.map((a) => `<li>${tag ? `<${tag}>${e(a)}</${tag}>` : e(a)}</li>`).join('');
+  const v = t.v2;
   const soon = (cls = '') => `<span class="soon${cls}"><i class="dot"></i>${e(t.status)}</span>`;
   const img = cfg.images || {};
   const photo = (src) => (src ? `<img class="pan-photo" src="${asset(src)}" alt="" decoding="async">` : '');
-
-  const marquee = t.marquee.map((m) => `<span>${e(m)}</span>${toque()}`).join('');
-  const partners = cfg.partners
-    .map((p) => `<li>${p.url ? `<a href="${e(p.url)}" rel="noopener">${e(p.name)}</a>` : `<span>${e(p.name)}</span>`}</li>`)
-    .join('');
+  const brands = [{id:'french-tacos',name:'French Tacos'},{id:'casa-divina',name:'Casa Divina'}];
+  const safeUrl = (value) => { try { const u = new URL(value); return u.protocol === 'https:' ? e(u.href) : ''; } catch { return ''; } };
+  const brandDest = (brand) => {
+    const settings = cfg.brands?.[brand.id] || {};
+    return safeUrl(settings.orderUrl) || safeUrl(settings.menuUrl) || safeUrl(settings.website);
+  };
+  const button = (i, extra = '') => {
+    const brand = brands[i], settings = cfg.brands?.[brand.id] || {};
+    const order = safeUrl(settings.orderUrl), menu = safeUrl(settings.menuUrl), site = safeUrl(settings.website);
+    const href = order || menu || site || (view === 'cuisines' ? '' : pageHref('cuisines') + '#' + brand.id);
+    const title = order ? v.order : menu ? v.viewMenu : v.discover;
+    return href ? `<a class="brand-link ${extra}" href="${href}">${e(title)}${ICON.arrow}</a>` : soon(extra === 'cd-link' ? ' soon-cd' : '');
+  };
+  const nav = `<a href="${pageHref('cuisines')}"${view === 'cuisines' ? ' aria-current="page"' : ''}>${e(v.cuisinesTitle)}</a>
+<a href="${pageHref('story')}"${view === 'story' ? ' aria-current="page"' : ''}>${e(v.storyTitle)}</a>
+<a href="#contact">${e(v.contactTitle)}</a>`;
+  const marquee = ['French Tacos','Casa Divina','Batumi'].map((m) => `<span>${e(m)}</span>${toque()}`).join('');
   const contact = cfg.contact || {};
-  const contactCol = contact.email || contact.instagram
-    ? `<div class="ftr-col"><h3>${e(t.footer.contact)}</h3>${contact.email ? `<a href="mailto:${e(contact.email)}">${e(contact.email)}</a>` : ''}${contact.instagram ? `<a href="https://www.instagram.com/${e(contact.instagram)}/" rel="noopener">Instagram @${e(contact.instagram)}</a>` : ''}</div>`
-    : '';
-
-  const third = cfg.thirdToque
-    ? `<!--third-->
-<section class="wrap third" aria-label="${e(t.toque[2])}">
-<div class="third-in">
-<div class="third-l">
-<svg viewBox="-1 -2 22 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-dasharray="1.6 1.6" aria-hidden="true"><path d="${TOQUE}"></path></svg>
-<div><span class="third-k">${e(t.toque[2])}</span><h2 class="d">${e(t.third.h)}</h2></div>
-</div>
-<p>${e(t.third.p)}</p>
-</div>
-</section>
-<!--/third-->`
-    : '';
+  const contactCol = `<div class="ftr-col" id="contact"><h3>${e(v.contactTitle)}</h3>${contact.email ? `<a href="mailto:${e(contact.email)}">${e(contact.email)}</a>` : `<p>${e(v.contactPending)}</p>`}${contact.instagram ? `<a href="https://www.instagram.com/${encodeURIComponent(contact.instagram)}/" rel="noopener">Instagram</a>` : ''}</div>`;
+  const notify = `<section class="wrap sec notify" aria-labelledby="notify-title">
+<div class="sec-head"><h2 class="d h2" id="notify-title">${e(v.alertTitle)}</h2><p class="lead">${e(v.alertBody)}</p></div>
+<fieldset disabled aria-describedby="notify-status" class="notify-fields"><legend>${e(v.cuisinesTitle)}</legend>
+<div class="notify-choices">${['French Tacos','Casa Divina',v.both].map((name,i)=>`<label><input type="radio" name="brand" value="${i}"> ${e(name)}</label>`).join('')}</div>
+<label>${e(v.emailLabel)} <input type="email" autocomplete="email" placeholder="email@example.com"></label><button type="button" disabled>${e(v.alertButton)}</button></fieldset>
+<p id="notify-status">${e(v.alertPending)}</p></section>`;
 
   return `<a class="skip" href="#main">${e(t.skip)}</a>
-<div class="bar"><i class="dot"></i><span>${e(t.bar.a)}</span><span class="bar-x">${e(t.bar.b)}</span></div>
+<div class="bar"><i class="dot"></i><span>${e(t.bar.a)}</span></div>
 
 <header class="hdr">
 <div class="wrap hdr-in">
-<a class="logo" href="#top" aria-label="Les 3 Toques">${toques3('aria-hidden="true"')}<span>Les 3 Toques</span></a>
-<nav class="nav" aria-label="${e(t.nav.label)}">
-<a href="#restaurants">${e(t.nav.restaurants)}</a>
-<a href="#story">${e(t.nav.story)}</a>
-<a href="#chefs">${e(t.nav.chefs)}</a>
-<a href="#delivery">${e(t.nav.delivery)}</a>
-</nav>
+<details class="mobnav"><summary aria-label="${e(v.menu)}"><span></span><span></span><span></span></summary><nav aria-label="${e(v.menu)}">${nav}</nav></details>
+<a class="logo" href="${pageHref('home')}" aria-label="Les 3 Toques">${toques3('aria-hidden="true"')}<span>Les 3 Toques</span></a>
+<nav class="nav" aria-label="${e(v.menu)}">${nav}</nav>
 <div class="langs" role="group" aria-label="${e(t.lang.label)}">${cfg.languages.map((l) => langLink(l, false)).join('')}</div>
 <details class="langdd">
 <summary aria-label="${e(t.lang.label)}: ${e(current.name)}">${flag(lang)}${ICON.down}</summary>
@@ -104,33 +103,29 @@ export function renderBody({ t, lang, cfg, langHref, asset, year }) {
 
 <main id="main">
 <section class="wrap hero" id="top">
-<h1 class="d h1">${e(t.hero.h1)}</h1>
-<div class="hero-row">
-<p class="lead">${e(t.hero.sub)}</p>
-<ul class="chips" aria-label="${e(t.areas.label)}">
-<li class="chips-k">${ICON.bike}${e(t.areas.short)}</li>
-${areas('')}
-<li class="chips-more">${e(t.areas.more)}</li>
-</ul>
-</div>
+<h1 class="d h1">${e(view === 'home' ? v.homeTitle : view === 'cuisines' ? v.cuisinesTitle : v.storyTitle)}</h1>
+<p class="lead">${e(view === 'home' ? v.homeIntro : view === 'cuisines' ? v.cuisinesIntro : v.storyIntro)}</p>
+${view === 'home' ? `<div class="quick-brands">${brands.map((brand,i) => `<a class="${i===0?'quick-ft':'quick-cd'}" href="${brandDest(brand) || (pageHref('cuisines')+'#'+brand.id)}">${brand.name}${ICON.arrow}</a>`).join('')}</div>` : ''}
 </section>
 
+${view !== 'story' ? `
 <section class="wrap" id="restaurants" aria-label="${e(t.restaurants.label)}">
 <div class="duo">
-<article class="pan pan-ft">
+<article class="pan pan-ft" id="french-tacos">
 ${photo(img.frenchTacos)}<div class="pan-top">
-<span class="tq">${toque()}${e(t.toque[0])}</span>
-<div class="sticker d"><span class="sticker-a">${e(t.ft.stickerA)}</span><span class="sticker-b">${e(t.ft.stickerB)}</span></div>
+<span class="tq">${toque()}01</span>
+
 </div>
 <div class="plate">
 <h2 class="d">French Tacos</h2>
-<p>${e(t.ft.line)}</p>
-${soon()}
+<p>${e(v.tacoBody)}</p>
+${view==='cuisines' ? `<figure class="taco-cut"><svg viewBox="0 0 260 95" aria-hidden="true"><path d="M25 65Q23 49 48 36L79 22q48-14 101 0l35 15q23 12 20 28-5 25-47 25H75Q32 89 25 65Z" fill="#f4c17b" stroke="#20160c" stroke-width="3"/><ellipse cx="130" cy="57" rx="87" ry="24" fill="#62422b" stroke="#20160c" stroke-width="3"/><path d="M47 62q19-17 41-2t38-1 40-2 48 4" fill="none" stroke="#fff0ad" stroke-width="9" stroke-linecap="round"/><path d="m70 53 19-10m20 8 25-9m14 10 22-9m14 10 11-5" stroke="#f6bb45" stroke-width="8" stroke-linecap="round"/><path d="m89 23 12-3m23 1 13-2m24 3 12 2" stroke="#925832" stroke-width="3" stroke-linecap="round"/></svg><figcaption><ul class="cutaway">${t.ft.parts.map(x=>`<li>${e(x)}</li>`).join('')}</ul></figcaption></figure>` : ''}
+${button(0)}
 </div>
 </article>
-<article class="pan pan-cd${img.casaDivina ? ' has-photo' : ''}">
+<article id="casa-divina" class="pan pan-cd${img.casaDivina ? ' has-photo' : ''}">
 ${photo(img.casaDivina)}${FRAME}
-<div class="pan-top"><span class="tq">${toque()}${e(t.toque[1])}</span></div>
+<div class="pan-top"><span class="tq">${toque()}02</span></div>
 <div class="cd-mid">
 <span class="mono" aria-hidden="true">CD</span>
 <h2 class="serif">Casa Divina</h2>
@@ -138,8 +133,8 @@ ${ORN}
 <p class="caps">${e(t.cd.descriptor)}</p>
 </div>
 <div class="cd-foot">
-<p>${e(t.cd.line)}</p>
-${soon(' soon-cd')}
+<p>${e(v.pastaBody)}</p>
+${button(1, 'cd-link')}
 </div>
 </article>
 </div>
@@ -152,18 +147,9 @@ ${soon(' soon-cd')}
 </div>
 </div>
 
-<section class="wrap sec story" id="story">
-<div class="sec-head">
-<h2 class="d h2"><span>${e(t.story.h2[0])}</span><span>${e(t.story.h2[1])}</span></h2>
-<p class="lead">${e(t.story.p)}</p>
-</div>
-<div class="facts">
-<div class="fact">${ICON.hat}<div><h3>${e(t.story.facts[0].t)}</h3><p>${e(t.story.facts[0].p)}</p></div></div>
-<div class="fact">${ICON.sprout}<div><h3>${e(t.story.facts[1].t)}</h3><p>${e(t.story.facts[1].p)}</p></div></div>
-<div class="fact">${ICON.bike}<div><h3>${e(t.story.facts[2].t)}</h3><p>${e(t.story.facts[2].p)}</p></div></div>
-</div>
-</section>
-
+` : ''}
+${view === 'home' ? `<section class="wrap sec story"><div class="sec-head"><h2 class="d h2">${e(v.storyTitle)}</h2><p class="lead">${e(v.storyIntro)}</p><p><a class="brand-link" href="${pageHref('story')}">${e(v.storyTitle)} ${ICON.arrow}</a></p></div></section>` : ''}
+${view === 'story' ? `<section class="wrap story v2-editorial"><p class="lead">${e(v.storyBody)}</p></section>
 <section class="wrap chefs" id="chefs">
 <h2 class="d h2">${e(t.chefs.h2)}</h2>
 <div class="chef-grid">
@@ -177,7 +163,7 @@ ${img.hippolyte
 </div>`}
 <div class="chef-body">
 <h3 class="d">Hippolyte Lecaille</h3>
-<p>${e(t.ft.bio)}</p>
+<p>${e(v.tacoBody)}</p>
 </div>
 </article>
 <article class="chef chef-cd">
@@ -194,37 +180,23 @@ ${ORN}
 </div>`}
 <div class="chef-body">
 <h3 class="serif">Charles Cauchye</h3>
-<p>${e(t.cd.bio)}</p>
+<p>${e(v.pastaBody)}</p>
 </div>
 </article>
 </div>
 </section>
 
-${third}
-
-<section class="wrap sec delivery" id="delivery">
-<div class="sec-head">
-<h2 class="d h2 h2-xl"><span>${e(t.delivery.h2[0])}</span><span>${e(t.delivery.h2[1])}</span></h2>
-<p class="lead lead-s">${e(t.delivery.p)}</p>
-</div>
-<div class="lanes">
-<div class="lane lane-ft"><span class="lane-word d">French Tacos</span>${soon()}</div>
-<div class="lane lane-cd">${FRAME}<span class="lane-word serif">Casa Divina</span>${soon(' soon-cd')}</div>
-</div>
-<div class="dl">
-<div class="dl-row"><span class="dl-k">${e(t.delivery.partners)}</span><ul>${partners}</ul></div>
-<div class="dl-row"><span class="dl-k">${e(t.areas.label)}</span><ul>${areas('span')}<li class="dl-more"><span>${e(t.areas.more)}</span></li></ul></div>
-</div>
-</section>
+` : ''}
+${view === 'home' ? notify : ''}
 </main>
 
 <footer class="ftr">
 <div class="wrap ftr-in">
 <div class="ftr-top">
-<div class="ftr-brand">${toques3('role="img" aria-label="Les 3 Toques"')}<p>${e(t.footer.tagline)}</p></div>
+<div class="ftr-brand">${toques3('role="img" aria-label="Les 3 Toques"')}<p>${e(v.homeIntro)}</p></div>
 <div class="ftr-cols">
-<div class="ftr-col"><h3>${e(t.footer.restaurants)}</h3><a href="#restaurants">French Tacos</a><a href="#restaurants">Casa Divina</a></div>
-<div class="ftr-col"><h3>${e(t.footer.house)}</h3><a href="#story">${e(t.nav.story)}</a><a href="#chefs">${e(t.nav.chefs)}</a><a href="#delivery">${e(t.nav.delivery)}</a></div>
+<div class="ftr-col"><h3>${e(t.footer.restaurants)}</h3><a href="${pageHref('cuisines')}#french-tacos">French Tacos</a><a href="${pageHref('cuisines')}#casa-divina">Casa Divina</a></div>
+<div class="ftr-col"><h3>${e(t.footer.house)}</h3><a href="${pageHref('story')}">${e(v.storyTitle)}</a></div>
 <div class="ftr-col"><h3>${e(t.footer.language)}</h3>${cfg.languages.map((l) => langLink(l, true)).join('')}</div>
 ${contactCol}
 </div>

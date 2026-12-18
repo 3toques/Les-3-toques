@@ -3,17 +3,37 @@
   "baseUrl": "https://3toques.ge",
   "themeColor": "#0C0C0D",
   "languages": [
-    { "code": "en", "dir": "", "name": "English", "short": "EN", "locale": "en_US" },
-    { "code": "ka", "dir": "ka", "name": "ქართული", "short": "KA", "locale": "ka_GE" },
-    { "code": "ru", "dir": "ru", "name": "Русский", "short": "RU", "locale": "ru_RU" },
-    { "code": "fr", "dir": "fr", "name": "Français", "short": "FR", "locale": "fr_FR" }
+    {
+      "code": "en",
+      "dir": "",
+      "name": "English",
+      "short": "EN",
+      "locale": "en_US"
+    },
+    {
+      "code": "ka",
+      "dir": "ka",
+      "name": "ქართული",
+      "short": "KA",
+      "locale": "ka_GE"
+    },
+    {
+      "code": "ru",
+      "dir": "ru",
+      "name": "Русский",
+      "short": "RU",
+      "locale": "ru_RU"
+    },
+    {
+      "code": "fr",
+      "dir": "fr",
+      "name": "Français",
+      "short": "FR",
+      "locale": "fr_FR"
+    }
   ],
-  "partners": [
-    { "name": "Glovo", "url": "" },
-    { "name": "Wolt", "url": "" },
-    { "name": "Bolt Food", "url": "" }
-  ],
-  "thirdToque": true,
+  "partners": [],
+  "thirdToque": false,
   "images": {
     "frenchTacos": "",
     "casaDivina": "",
@@ -23,5 +43,17 @@
   "contact": {
     "email": "",
     "instagram": ""
+  },
+  "brands": {
+    "french-tacos": {
+      "website": "",
+      "menuUrl": "",
+      "orderUrl": ""
+    },
+    "casa-divina": {
+      "website": "",
+      "menuUrl": "",
+      "orderUrl": ""
+    }
   }
 }

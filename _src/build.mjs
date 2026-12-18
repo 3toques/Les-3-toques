@@ -22,7 +22,12 @@ const hash = (p) => createHash('sha1').update(readFileSync(join(ROOT, p))).diges
 const cfg = json('_src/config.json');
 const base = cfg.baseUrl.replace(/\/$/, '');
 const year = new Date().getFullYear();
-const urlOf = (l) => `${base}/${l.dir ? l.dir + '/' : ''}`;
+const views = { home: '', cuisines: 'cuisines', story: 'story' };
+const preview = process.env.PREVIEW === '1';
+const portable = process.env.PORTABLE === '1';
+const pathOf = (l, view = 'home') => [l.dir, views[view]].filter(Boolean).join('/');
+const urlOf = (l, view = 'home') => `${base}/${pathOf(l, view) ? pathOf(l, view) + '/' : ''}`;
+const localLink = (l, view, rel) => `${rel}${pathOf(l, view) ? pathOf(l, view) + '/' : ''}${portable ? 'index.html' : ''}` || './';
 
 // French typography: no line break before : ; ! ?
 const frTypo = (v) =>
@@ -48,9 +53,9 @@ const FONTS = {
 const cssV = hash('assets/css/site.css');
 const jsV = hash('assets/js/site.js');
 
-function head({ t, l, rel, noindex }) {
+function head({ t, l, rel, noindex, view = 'home' }) {
   const alternates = cfg.languages
-    .map((x) => `<link rel="alternate" hreflang="${x.code}" href="${urlOf(x)}">`)
+    .map((x) => `<link rel="alternate" hreflang="${x.code}" href="${urlOf(x, view)}">`)
     .join('\n');
   const ld = {
     '@context': 'https://schema.org',
@@ -63,7 +68,6 @@ function head({ t, l, rel, noindex }) {
         logo: `${base}/assets/img/icon-512.png`,
         description: t.meta.description,
         address: { '@type': 'PostalAddress', addressLocality: 'Batumi', addressCountry: 'GE' },
-        areaServed: (t.areas || texts.en.areas).list.map((name) => ({ '@type': 'City', name })),
         brand: [
           { '@type': 'Brand', name: 'French Tacos' },
           { '@type': 'Brand', name: 'Casa Divina' },
@@ -79,8 +83,8 @@ function head({ t, l, rel, noindex }) {
       },
       {
         '@type': 'WebPage',
-        '@id': `${urlOf(l)}#webpage`,
-        url: urlOf(l),
+        '@id': `${urlOf(l, view)}#webpage`,
+        url: urlOf(l, view),
         name: t.meta.title,
         description: t.meta.description,
         inLanguage: l.code,
@@ -90,22 +94,23 @@ function head({ t, l, rel, noindex }) {
     ],
   };
   // The English home sends first-time visitors to their own language, once.
-  const redirect = l.dir === '' && !noindex
+  const redirect = view === 'home' && !portable && l.dir === '' && !noindex
     ? `<script>(function(){try{var k='l3t-lang',s=localStorage.getItem(k),l=s||(navigator.language||'').slice(0,2).toLowerCase();if(l==='ka'||l==='ru'||l==='fr'){if(!s)localStorage.setItem(k,l);location.replace(l+'/'+location.hash)}}catch(e){}})();</script>\n`
     : '';
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.meta.title)}</title>
 <meta name="description" content="${esc(t.meta.description)}">
-${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${urlOf(l)}">
+${noindex || preview ? '<meta name="robots" content="noindex,nofollow">' : ''}
+${noindex ? '' : `<link rel="canonical" href="${urlOf(l, view)}">
 ${alternates}
-<link rel="alternate" hreflang="x-default" href="${base}/">`}
+<link rel="alternate" hreflang="x-default" href="${urlOf(cfg.languages.find(x=>x.code==='en'),view)}">`}
 <meta name="theme-color" content="${cfg.themeColor}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
 <meta property="og:title" content="${esc(t.meta.title)}">
 <meta property="og:description" content="${esc(t.meta.description)}">
-<meta property="og:url" content="${urlOf(l)}">
+<meta property="og:url" content="${urlOf(l, view)}">
 <meta property="og:image" content="${base}/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -121,24 +126,22 @@ ${FONTS[l.code].map((f) => `<link rel="preload" href="${rel}assets/fonts/${f}.wo
 ${redirect}<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
 
-function page(l) {
+function page(l, view) {
   const t = texts[l.code];
-  const rel = l.dir ? '../' : '';
+  const rel = '../'.repeat(pathOf(l, view).split('/').filter(Boolean).length);
+  const v = t.v2;
+  const prefix = {home:'home',cuisines:'cuisines',story:'story'}[view];
+  const meta = {title:v[prefix+'SeoTitle'],description:v[prefix+'SeoDescription']};
   const body = renderBody({
-    t,
-    lang: l.code,
-    cfg,
-    year,
-    langHref: (code) => {
-      const x = cfg.languages.find((y) => y.code === code);
-      return (rel + (x.dir ? x.dir + '/' : '')) || './';
-    },
+    t, lang:l.code, cfg, year, view,
+    pageHref: (key) => localLink(l, key, rel),
+    langHref: (code) => localLink(cfg.languages.find(x=>x.code===code), view, rel),
     asset: (p) => rel + p.replace(/^\//, ''),
   });
   return `<!doctype html>
 <html lang="${l.code}">
 <head>
-${head({ t, l, rel })}
+${head({ t: {...t,meta}, l, rel, view })}
 </head>
 <body>
 <div class="site">
@@ -151,69 +154,54 @@ ${body}
 }
 
 console.log('Pages');
-for (const l of cfg.languages) write(`${l.dir ? l.dir + '/' : ''}index.html`, page(l));
+for (const l of cfg.languages) {
+  for (const view of Object.keys(views)) {
+    const path = pathOf(l,view);
+    write(`${path ? path + '/' : ''}index.html`,page(l,view));
+  }
+}
 
-// 404 (served from any path, so its links start at the site root)
-{
-  const l = cfg.languages[0];
-  const t = texts[l.code];
-  write('404.html', `<!doctype html>
-<html lang="${l.code}">
-<head>
-${head({ t: { meta: { title: `${t.notFound.title} | ${cfg.siteName}`, description: t.notFound.p } }, l, rel: '/', noindex: true })}
-</head>
-<body>
-<div class="site">
-<main class="wrap nf">
-<h1 class="d h1">${esc(t.notFound.title)}</h1>
-<p class="lead">${esc(t.notFound.p)}</p>
-<a href="/">${esc(t.notFound.cta)}</a>
-</main>
-</div>
-</body>
-</html>
+// Production hosts serve the root 404 at any path. Preview also includes localized samples.
+for (const l of cfg.languages) {
+  const {v2:v} = texts[l.code];
+  const rel = portable ? (l.dir ? '../' : './') : '/';
+  write(`${l.dir ? l.dir + '/' : ''}404.html`, `<!doctype html>
+<html lang="${l.code}"><head>
+${head({t:{meta:{title:v.notFoundTitle+' | '+cfg.siteName,description:v.notFoundBody}},l,rel,noindex:true})}
+</head><body><main class="wrap nf">
+<h1 class="d h1">${esc(v.notFoundTitle)}</h1><p class="lead">${esc(v.notFoundBody)}</p>
+<div class="quick-brands"><a href="${localLink(l,'cuisines',rel)}#french-tacos">French Tacos</a><a href="${localLink(l,'cuisines',rel)}#casa-divina">Casa Divina</a></div>
+<a href="${localLink(l,'home',rel)}">${esc(v.backHome)}</a>
+</main></body></html>
 `);
 }
 
 console.log('SEO files');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${cfg.languages.map((l) => `  <url>
-    <loc>${urlOf(l)}</loc>
-${cfg.languages.map((x) => `    <xhtml:link rel="alternate" hreflang="${x.code}" href="${urlOf(x)}"/>`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${base}/"/>
-  </url>`).join('\n')}
+${Object.keys(views).flatMap(view => cfg.languages.map(l => `  <url>
+    <loc>${urlOf(l,view)}</loc>
+${cfg.languages.map(x => `    <xhtml:link rel="alternate" hreflang="${x.code}" href="${urlOf(x,view)}"/>`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(cfg.languages.find(x=>x.code==='en'),view)}"/>
+  </url>`)).join('\n')}
 </urlset>
 `);
-write('robots.txt', `User-agent: *
+write('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *
 Allow: /
 
 Sitemap: ${base}/sitemap.xml
 `);
-{
-  const t = texts.en;
-  write('llms.txt', `# ${cfg.siteName}
+write('llms.txt', `# ${cfg.siteName}
 
-> French chefs' kitchen in Batumi, Georgia, home of two restaurants available for delivery: French Tacos and Casa Divina. Status: opening soon.
+> ${texts.en.v2.homeIntro}
 
-## Restaurants
-
-- French Tacos: Lyon-style French tacos (grilled tortilla, meat, fries, melted cheese sauce). The first Lyon-style French tacos restaurant in Georgia. By Hippolyte Lecaille, who lived in Lyon for years, with a team of born-and-raised Lyonnais.
-- Casa Divina: pasta restaurant devoted to truffle and to its truffle cream, known all over Paris. By chef Charles Cauchye, who started at 15 in one of the great names of Italian cooking in Paris, stayed almost ten years, then worked in French restaurants in the south of France and in Canada.
-
-## Key facts
-
-- Kitchen: Batumi, Georgia.
-- Delivery area: ${t.areas.list.join(', ')} ${t.areas.more}.
-- Story: ${t.story.p}
-- Produce: Georgian, French and Italian.
-- Delivery partners at launch: ${cfg.partners.map((p) => p.name).join(', ')}.
+## Cuisines
+- French Tacos: ${texts.en.v2.tacoBody}
+- Casa Divina: ${texts.en.v2.pastaBody}
 
 ## Languages
-
-${cfg.languages.map((l) => `- ${l.name}: ${urlOf(l)}`).join('\n')}
+${cfg.languages.map(l => `- ${l.name}: ${urlOf(l)}`).join('\n')}
 `);
-}
 write('site.webmanifest', JSON.stringify({
   name: cfg.siteName,
   short_name: '3 Toques',

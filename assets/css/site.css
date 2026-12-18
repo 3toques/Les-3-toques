@@ -247,3 +247,39 @@ body{margin:0;background:var(--ink)}
 .nf a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V2 additions, using the original palette and components */
+.mobnav{display:none;position:relative}
+.mobnav summary{list-style:none;width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:1px solid var(--line-2);border-radius:50%}
+.mobnav summary::-webkit-details-marker{display:none}
+.mobnav summary span{width:16px;height:1.5px;background:var(--paper)}
+.mobnav[open] summary span:first-child{transform:translateY(5.5px) rotate(45deg)}
+.mobnav[open] summary span:nth-child(2){opacity:0}
+.mobnav[open] summary span:last-child{transform:translateY(-5.5px) rotate(-45deg)}
+.mobnav nav{position:absolute;left:0;top:calc(100% + 10px);min-width:210px;max-width:85vw;background:#161617;border:1px solid var(--line-2);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.mobnav nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px}
+.mobnav nav a:hover,.mobnav nav a[aria-current]{background:rgba(246,243,236,.1)}
+.nav a[aria-current]{color:var(--paper);text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#french-tacos,#casa-divina,#contact,#main{scroll-margin-top:90px}
+.quick-brands{display:flex;flex-wrap:wrap;gap:10px}
+.quick-brands a,.brand-link{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 15px;border:1px solid currentColor;border-radius:999px;font-size:15px;font-weight:650;line-height:1.2;width:fit-content}
+.quick-brands .quick-ft{color:var(--ink);background:var(--ft)}
+.quick-brands .quick-cd{color:var(--cd-ivory);background:var(--cd);border-color:var(--cd-gold)}
+.brand-link:hover{text-decoration:underline;text-underline-offset:4px}
+.cutaway{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.cutaway li{padding:4px 9px;border:1px solid currentColor;border-radius:999px;font-size:14px}
+.notify{display:grid;gap:18px}
+.notify-fields{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid var(--line-2);border-radius:16px;padding:13px 16px;min-width:0}
+.notify-fields legend{padding:0 6px;color:var(--soft)}
+.notify-choices{display:flex;flex-wrap:wrap;gap:10px}
+.notify-fields input[type=email],.notify-fields button{min-height:44px;border:1px solid var(--line-2);border-radius:10px;padding:0 10px;color:var(--paper);background:#161617;max-width:100%}
+.notify-fields label,.notify #notify-status,.ftr-col p{color:var(--soft)}
+.notify-fields button:disabled{cursor:not-allowed}
+.v2-editorial{margin-bottom:40px}
+.ftr-col p{max-width:28ch}
+@media(max-width:960px){.mobnav{display:block}.hdr-in{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}.hdr .logo{justify-self:center}.langdd{justify-self:end}.hdr .logo svg{width:42px}.hdr .logo span{font-size:18px}.hdr .logo{gap:6px}.pan{min-height:clamp(380px,75vw,560px)}}
+@media(max-width:370px){.hdr .logo svg{display:none}.hdr .logo span{font-size:17px}.quick-brands a{gap:7px;padding-inline:10px;font-size:14px}}
+.taco-cut{margin:0}.taco-cut svg{width:min(230px,100%);height:auto;display:block;margin-top:8px}.pan-ft .plate .cutaway{font-size:14px}
+@media(max-width:960px){.pan .sticker{display:none}}
+.brand-link svg,.quick-brands a svg{width:15px;height:15px;flex:none}

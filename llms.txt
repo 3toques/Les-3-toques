@@ -1,22 +1,12 @@
 # Les 3 Toques
 
-> French chefs' kitchen in Batumi, Georgia, home of two restaurants available for delivery: French Tacos and Casa Divina. Status: opening soon.
+> In the mood for a Lyon-style taco or truffle pasta? Meet French Tacos and Casa Divina, the two brands behind Les 3 Toques.
 
-## Restaurants
-
-- French Tacos: Lyon-style French tacos (grilled tortilla, meat, fries, melted cheese sauce). The first Lyon-style French tacos restaurant in Georgia. By Hippolyte Lecaille, who lived in Lyon for years, with a team of born-and-raised Lyonnais.
-- Casa Divina: pasta restaurant devoted to truffle and to its truffle cream, known all over Paris. By chef Charles Cauchye, who started at 15 in one of the great names of Italian cooking in Paris, stayed almost ten years, then worked in French restaurants in the south of France and in Canada.
-
-## Key facts
-
-- Kitchen: Batumi, Georgia.
-- Delivery area: Batumi, Makhinjauri, Chakvi and nearby.
-- Story: Les 3 Toques began with French chefs who fell in love with Georgia, and with Batumi. They wanted to share the cooking they spent their lives refining, made with magnificent Georgian produce and the French and Italian ingredients their recipes call for.
-- Produce: Georgian, French and Italian.
-- Delivery partners at launch: Glovo, Wolt, Bolt Food.
+## Cuisines
+- French Tacos: A grilled tortilla folded around fillings, fries and cheese sauce. Unlike a Mexican taco, it’s folded shut to hold everything inside.
+- Casa Divina: Pasta is the focus at Casa Divina, with truffle setting the tone.
 
 ## Languages
-
 - English: https://3toques.ge/
 - ქართული: https://3toques.ge/ka/
 - Русский: https://3toques.ge/ru/
